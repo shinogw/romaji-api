@@ -1,0 +1,13 @@
+{
+  "name": "romaji-api",
+  "version": "1.0.0",
+  "description": "Japanese text to Romaji conversion API",
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "dependencies": {
+    "express": "^4.21.0",
+    "kuroshiro": "^1.2.0",
+    "kuroshiro-analyzer-kuromoji": "^1.1.0"
+  },
+  "repository": { "type": "git", "url": "git+https://github.com/shinogw/romaji-api.git" }
+}
