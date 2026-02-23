@@ -1,0 +1,68 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Japanese Romaji Converter API",
+    "description": "Convert Japanese text (Kanji, Hiragana, Katakana) to Romaji. Supports Hepburn, Nihon-shiki, and Passport romanization systems. Includes batch conversion endpoint.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    { "url": "https://romaji-api-production.up.railway.app" }
+  ],
+  "paths": {
+    "/romaji": {
+      "post": {
+        "operationId": "convertToRomaji",
+        "summary": "Convert Japanese text to Romaji",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["text"],
+                "properties": {
+                  "text": { "type": "string", "description": "Japanese text to convert", "example": "東京タワーに行きました" },
+                  "mode": { "type": "string", "enum": ["normal", "spaced", "okurigana", "furigana"], "default": "spaced" },
+                  "romajiSystem": { "type": "string", "enum": ["hepburn", "nippon", "passport"], "default": "hepburn" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful conversion",
+            "content": {
+              "application/json": {
+                "example": { "result": "tōkyō tawā ni iki mashi ta", "original": "東京タワーに行きました", "mode": "spaced", "romajiSystem": "hepburn" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/romaji/batch": {
+      "post": {
+        "operationId": "batchConvert",
+        "summary": "Batch convert multiple texts to Romaji",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["texts"],
+                "properties": {
+                  "texts": { "type": "array", "items": { "type": "string" }, "example": ["東京", "大阪", "名古屋"] },
+                  "mode": { "type": "string", "default": "spaced" },
+                  "romajiSystem": { "type": "string", "default": "hepburn" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Batch conversion results" } }
+      }
+    }
+  }
+}
